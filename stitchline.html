@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="luxury">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StitchLine — Premium Bespoke Tailoring Platform</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind & daisyUI CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              gold: '#D4AF37',
+              charcoal: '#1A1A1A',
+              bronze: '#CD7F32',
+              cream: '#F9F6F0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Embedded Styles -->
+  <style>
+    :root {
+      --glass-bg: rgba(26, 26, 26, 0.45);
+      --glass-border: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: hsl(var(--b3));
+    }
+    ::-webkit-scrollbar-thumb {
+      background: hsl(var(--bc) / 0.15);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: hsl(var(--p));
+    }
+
+    /* Interactive SVG Anatomical Outline */
+    .svg-guide-line {
+      transition: all 0.30s cubic-bezier(0.4, 0, 0.2, 1);
+      stroke-dasharray: 2, 2;
+      cursor: pointer;
+    }
+
+    .svg-guide-line:hover,
+    .svg-guide-line.active {
+      stroke: hsl(var(--p));
+      stroke-width: 3.5;
+      stroke-dasharray: none;
+      filter: drop-shadow(0 0 6px hsl(var(--p) / 0.6));
+    }
+
+    /* Specific SVG Body Guide Line Overrides */
+    #svg-m-shoulder.active, #svg-f-shoulder.active {
+      stroke: #F59E0B; /* Gold */
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.8));
+    }
+    #svg-m-chest.active, #svg-f-chest.active {
+      stroke: #3B82F6; /* Blue */
+      fill: rgba(59, 130, 246, 0.08);
+      filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8));
+    }
+    #svg-m-waist.active, #svg-f-waist.active {
+      stroke: #10B981; /* Emerald */
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.8));
+    }
+    #svg-m-hips.active, #svg-f-hips.active {
+      stroke: #EC4899; /* Pink */
+      fill: rgba(236, 72, 153, 0.08);
+      filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.8));
+    }
+    #svg-m-sleeve-right.active, #svg-f-sleeve-right.active {
+      stroke: #8B5CF6; /* Violet */
+      filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.8));
+    }
+    #svg-m-inseam.active, #svg-f-inseam.active {
+      stroke: #F43F5E; /* Rose */
+      filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.8));
+    }
+
+    .range::-webkit-slider-thumb {
+      box-shadow: 0 0 8px hsl(var(--p) / 0.5);
+    }
+
+    /* Color Hue Slider track background */
+    #color-hue-slider {
+      background: linear-gradient(
+        to right,
+        #ff0000 0%,
+        #ffff00 17%,
+        #00ff00 33%,
+        #00ffff 50%,
+        #0000ff 67%,
+        #ff00ff 83%,
+        #ff0000 100%
+      );
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 8px;
+    }
+    #color-hue-slider::-webkit-slider-thumb {
+      background: #ffffff;
+      border: 2px solid #1a1a1a;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* Smooth Tab transition */
+    .tab-panel {
+      animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Fabric cards */
+    .fabric-pattern-card {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+    .fabric-pattern-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-base-300 min-h-screen text-base-content antialiased flex flex-col font-sans">
+
+  <!-- TOP NAVBAR -->
+  <div class="navbar bg-base-100/80 backdrop-blur-md sticky top-0 z-50 border-b border-base-200 px-4 lg:px-8">
+    <div class="flex-1 gap-2">
+      <!-- Mobile sidebar toggle -->
+      <label for="drawer-nav" class="btn btn-ghost btn-circle lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /></svg>
+      </label>
+      
+      <!-- Brand Logo -->
+      <a class="flex items-center gap-2 text-xl lg:text-2xl font-display font-extrabold tracking-wider text-primary cursor-pointer hover:opacity-90" onclick="switchTab('dashboard')">
+        <div class="bg-primary/10 p-2 rounded-lg text-primary">
+          <svg class="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21m0 0l-.813-5.096M9 21h7.5M11.125 11.25H9.75v-.006c0-.528-.432-.958-.962-.958H8.384m-4.5 9.75h14.25c1.242 0 2.25-1.008 2.25-2.25v-8.25c0-1.242-1.008-2.25-2.25-2.25H3.75c-1.242 0-2.25 1.008-2.25 2.25v8.25c0 1.242 1.008 2.25 2.25 2.25z"></path>
+          </svg>
+        </div>
+        <span>Stitch<span class="text-secondary">Line</span></span>
+      </a>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex-none gap-4">
+      <div id="quick-order-status" class="hidden md:flex items-center gap-2 bg-secondary/15 px-3 py-1.5 rounded-full border border-secondary/30 text-xs font-semibold text-secondary animate-bounce">
+        <span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+        <span>Order #STL-491: Fabric Sourced</span>
+      </div>
+
+      <!-- Sizing Profile Selector -->
+      <div class="form-control">
+        <select id="profile-selector" class="select select-bordered select-sm max-w-xs font-medium shadow-sm" onchange="changeProfile(this.value)">
+          <option value="my-profile">My Profile (Self)</option>
+          <option value="emma-profile">Emma (Daughter)</option>
+          <option value="alex-profile">Alex (Husband)</option>
+        </select>
+      </div>
+
+      <!-- Profile Avatar -->
+      <div class="dropdown dropdown-end">
+        <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar">
+          <div class="w-10 rounded-full ring-2 ring-primary ring-offset-base-100 ring-offset-2">
+            <img alt="User Avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" />
+          </div>
+        </div>
+        <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52 border border-base-200">
+          <li class="menu-title text-primary font-bold">Account Settings</li>
+          <li><a>Profile Details</a></li>
+          <li><a>Payment Methods</a></li>
+          <li><a>Measurement History</a></li>
+          <div class="divider my-1"></div>
+          <li><a class="text-error font-semibold">Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER LAYOUT -->
+  <div class="drawer lg:drawer-open flex-1">
+    <input id="drawer-nav" type="checkbox" class="drawer-toggle" />
+    
+    <!-- MAIN SCREEN VIEWS -->
+    <div class="drawer-content flex flex-col p-4 lg:p-8 overflow-y-auto">
+      
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel space-y-6">
+        <div class="hero rounded-2xl bg-gradient-to-tr from-base-100 to-base-200 border border-base-200 shadow-xl overflow-hidden min-h-[300px]">
+          <div class="hero-content text-center lg:text-left flex-col lg:flex-row gap-8 lg:gap-16 py-8 px-6 lg:px-12 w-full">
+            <div class="max-w-md flex-1">
+              <span class="badge badge-primary font-semibold tracking-wider uppercase py-3 px-4 mb-4">Bespoke Reinvented</span>
+              <h1 class="text-4xl lg:text-5xl font-display font-black tracking-tight leading-none mb-4">Crafting Perfection For You</h1>
+              <p class="text-base-content/70 text-sm lg:text-base leading-relaxed mb-6">
+                Define your measurements, match with top local artisans, choose luxury fabrics, custom shade palettes, and communicate changes instantly.
+              </p>
+              <button class="btn btn-primary btn-wide shadow-lg shadow-primary/25" onclick="switchTab('tailors')">
+                Find Tailors & Start Customizing
+              </button>
+            </div>
+            
+            <!-- Real-time design canvas preview inside Hero -->
+            <div class="card w-full max-w-sm bg-base-300/40 border border-base-100/50 backdrop-blur shadow-2xl p-6 flex flex-col gap-4">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold tracking-widest text-base-content/50 uppercase">Active Design Preview</span>
+                <span id="hero-preview-badge" class="badge badge-success text-xs font-semibold">Tweed Blazer</span>
+              </div>
+              <div class="h-44 bg-base-100/80 rounded-xl flex items-center justify-center border border-base-200 overflow-hidden relative group">
+                <svg id="hero-svg-preview" class="w-28 h-36 text-primary transition-all duration-500 transform group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Jacket -->
+                  <path d="M20,10 L80,10 L85,45 L70,85 L30,85 L15,45 Z" fill="#4F46E5" class="svg-garment-main duration-500" />
+                  <path d="M40,10 L50,45 L35,25 Z" fill="#312E81" />
+                  <path d="M60,10 L50,45 L65,25 Z" fill="#312E81" />
+                  <path d="M40,10 L50,5 L60,10 L50,15 Z" fill="#1E1B4B" />
+                  <circle cx="50" cy="55" r="2.5" fill="#CD7F32" />
+                  <circle cx="50" cy="67" r="2.5" fill="#CD7F32" />
+                </svg>
+              </div>
+              <div class="flex justify-between items-center text-xs">
+                <div>
+                  <p class="text-base-content/60 font-semibold">Fabric</p>
+                  <p id="hero-fabric-name" class="font-bold text-primary">Royal Tweed - Custom</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-base-content/60 font-semibold">Colors</p>
+                  <div class="flex gap-1 justify-end mt-1">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#4F46E5] inline-block border border-white/20"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#312E81] inline-block border border-white/20"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Widgets -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="card bg-base-100 shadow border border-base-200 p-6 flex flex-row items-center gap-4">
+            <div class="p-3.5 bg-primary/10 rounded-xl text-primary">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path></svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-base-content/60">Saved Profiles</p>
+              <h3 class="text-2xl font-bold tracking-tight">3 Configured</h3>
+              <p class="text-xs text-primary font-semibold mt-0.5 cursor-pointer hover:underline" onclick="switchTab('measurements')">Manage measurements &rarr;</p>
+            </div>
+          </div>
+
+          <div class="card bg-base-100 shadow border border-base-200 p-6 flex flex-row items-center gap-4">
+            <div class="p-3.5 bg-secondary/10 rounded-xl text-secondary">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-base-content/60">Active Shop Partner</p>
+              <h3 id="dashboard-shop-partner" class="text-xl font-bold tracking-tight truncate max-w-[200px]">Madame Celeste</h3>
+              <p class="text-xs text-secondary font-semibold mt-0.5 cursor-pointer hover:underline" onclick="switchTab('tailors')">Browse tailors map &rarr;</p>
+            </div>
+          </div>
+
+          <div class="card bg-base-100 shadow border border-base-200 p-6 flex flex-row items-center gap-4">
+            <div class="p-3.5 bg-accent/10 rounded-xl text-accent">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path></svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-base-content/60">Est. Delivery Date</p>
+              <h3 id="dashboard-delivery-date" class="text-2xl font-bold tracking-tight">Jul 28, 2026</h3>
+              <p class="text-xs text-accent font-semibold mt-0.5 cursor-pointer hover:underline" onclick="switchTab('scheduling')">Adjust timeline &rarr;</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Setup Progress Bar -->
+        <div class="card bg-base-100 shadow-xl border border-base-200 p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-display font-bold text-lg">Custom Design Guide</h3>
+            <span id="guide-percentage" class="badge badge-primary font-bold">50% Complete</span>
+          </div>
+          <progress id="guide-progress" class="progress progress-primary w-full h-3" value="3" max="6"></progress>
+          <div class="grid grid-cols-2 md:grid-cols-6 gap-2 text-center text-xs font-semibold text-base-content/60">
+            <div id="step-guide-profile" class="p-2 bg-success/20 text-success rounded-lg border border-success/30 cursor-pointer" onclick="switchTab('measurements')">1. Sizing Profile</div>
+            <div id="step-guide-measure" class="p-2 bg-success/20 text-success rounded-lg border border-success/30 cursor-pointer" onclick="switchTab('measurements')">2. Measurements</div>
+            <div id="step-guide-tailor" class="p-2 bg-success/20 text-success rounded-lg border border-success/30 cursor-pointer" onclick="switchTab('tailors')">3. Tailor Match</div>
+            <div id="step-guide-fabric" class="p-2 bg-base-300 border border-base-200 rounded-lg cursor-pointer" onclick="switchTab('fabrics')">4. Fabrics</div>
+            <div id="step-guide-color" class="p-2 bg-base-300 border border-base-200 rounded-lg cursor-pointer" onclick="switchTab('colors')">5. Color Palette</div>
+            <div id="step-guide-date" class="p-2 bg-base-300 border border-base-200 rounded-lg cursor-pointer" onclick="switchTab('scheduling')">6. Pick Date</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MEASUREMENTS -->
+      <section id="tab-measurements" class="tab-panel hidden space-y-6">
+        <div class="flex flex-col md:flex-row gap-6">
+          <!-- Form Inputs -->
+          <div class="card bg-base-100 shadow-lg border border-base-200 flex-1 p-6 space-y-6">
+            <div class="flex justify-between items-center border-b border-base-200 pb-4">
+              <div>
+                <h2 class="text-2xl font-display font-bold">Bespoke Fit Studio</h2>
+                <p class="text-xs text-base-content/60 mt-0.5">Edit measurements for profile: <span id="current-profile-badge" class="badge badge-outline badge-secondary font-bold">My Profile</span></p>
+              </div>
+              <div class="join">
+                <button id="btn-model-masculine" class="btn btn-sm btn-active join-item" onclick="toggleModelGender('masculine')">Masculine</button>
+                <button id="btn-model-feminine" class="btn btn-sm join-item" onclick="toggleModelGender('feminine')">Feminine</button>
+              </div>
+            </div>
+
+            <!-- Inputs Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+              
+              <!-- Shoulder Width -->
+              <div class="form-control" onmouseenter="highlightSVGSection('shoulder')" onmouseleave="clearSVGHighlight()">
+                <div class="flex justify-between text-sm font-semibold mb-1">
+                  <label class="label-text flex items-center gap-1.5">
+                    <span>Shoulder Width</span>
+                    <span class="tooltip" data-tip="Measure from shoulder point to shoulder point.">
+                      <svg class="w-4 h-4 text-base-content/40 cursor-help" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </span>
+                  </label>
+                  <span class="text-primary font-bold"><span id="val-shoulder">18.5</span> in</span>
+                </div>
+                <input id="input-shoulder" type="range" min="14" max="23" step="0.5" value="18.5" class="range range-primary range-sm" oninput="updateMeasurement('shoulder', this.value)" onfocus="highlightSVGSection('shoulder')" onblur="clearSVGHighlight()">
+                <div class="flex justify-between text-[10px] text-base-content/45 mt-1 px-1">
+                  <span>14 in</span>
+                  <span>23 in</span>
+                </div>
+              </div>
+
+              <!-- Chest/Bust -->
+              <div class="form-control" onmouseenter="highlightSVGSection('chest')" onmouseleave="clearSVGHighlight()">
+                <div class="flex justify-between text-sm font-semibold mb-1">
+                  <label class="label-text flex items-center gap-1.5">
+                    <span id="label-chest">Chest Circumference</span>
+                  </label>
+                  <span class="text-primary font-bold"><span id="val-chest">40</span> in</span>
+                </div>
+                <input id="input-chest" type="range" min="30" max="52" step="0.5" value="40" class="range range-primary range-sm" oninput="updateMeasurement('chest', this.value)" onfocus="highlightSVGSection('chest')" onblur="clearSVGHighlight()">
+                <div class="flex justify-between text-[10px] text-base-content/45 mt-1 px-1">
+                  <span>30 in</span>
+                  <span>52 in</span>
+                </div>
+              </div>
+
+              <!-- Waist -->
+              <div class="form-control" onmouseenter="highlightSVGSection('waist')" onmouseleave="clearSVGHighlight()">
+                <div class="flex justify-between text-sm font-semibold mb-1">
+                  <label class="label-text flex items-center gap-1.5">
+                    <span>Waist Circumference</span>
+                  </label>
+                  <span class="text-primary font-bold"><span id="val-waist">34</span> in</span>
+                </div>
+                <input id="input-waist" type="range" min="24" max="48" step="0.5" value="34" class="range range-primary range-sm" oninput="updateMeasurement('waist', this.value)" onfocus="highlightSVGSection('waist')" onblur="clearSVGHighlight()">
+                <div class="flex justify-between text-[10px] text-base-content/45 mt-1 px-1">
+                  <span>24 in</span>
+                  <span>48 in</span>
+                </div>
+              </div>
+
+              <!-- Hips -->
+              <div class="form-control" onmouseenter="highlightSVGSection('hips')" onmouseleave="clearSVGHighlight()">
+                <div class="flex justify-between text-sm font-semibold mb-1">
+                  <label class="label-text flex items-center gap-1.5">
+                    <span>Hips Circumference</span>
+                  </label>
+                  <span class="text-primary font-bold"><span id="val-hips">39</span> in</span>
+                </div>
+                <input id="input-hips" type="range" min="30" max="52" step="0.5" value="39" class="range range-primary range-sm" oninput="updateMeasurement('hips', this.value)" onfocus="highlightSVGSection('hips')" onblur="clearSVGHighlight()">
+                <div class="flex justify-between text-[10px] text-base-content/45 mt-1 px-1">
+                  <span>30 in</span>
+                  <span>52 in</span>
+                </div>
+              </div>
+
+              <!-- Sleeve Length -->
+              <div class="form-control" onmouseenter="highlightSVGSection('sleeve')" onmouseleave="clearSVGHighlight()">
+                <div class="flex justify-between text-sm font-semibold mb-1">
+                  <label class="label-text flex items-center gap-1.5">
+                    <span>Sleeve Length</span>
+                  </label>
+                  <span class="text-primary font-bold"><span id="val-sleeve">25</span> in</span>
+                </div>
+                <input id="input-sleeve" type="range" min="20" max="38" step="0.5" value="25" class="range range-primary range-sm" oninput="updateMeasurement('sleeve', this.value)" onfocus="highlightSVGSection('sleeve')" onblur="clearSVGHighlight()">
+                <div class="flex justify-between text-[10px] text-base-content/45 mt-1 px-1">
+                  <span>20 in</span>
+                  <span>38 in</span>
+                </div>
+              </div>
+
+              <!-- Inseam -->
+              <div class="form-control" onmouseenter="highlightSVGSection('inseam')" onmouseleave="clearSVGHighlight()">
+                <div class="flex justify-between text-sm font-semibold mb-1">
+                  <label class="label-text flex items-center gap-1.5">
+                    <span>Inseam Length</span>
+                  </label>
+                  <span class="text-primary font-bold"><span id="val-inseam">32</span> in</span>
+                </div>
+                <input id="input-inseam" type="range" min="26" max="38" step="0.5" value="32" class="range range-primary range-sm" oninput="updateMeasurement('inseam', this.value)" onfocus="highlightSVGSection('inseam')" onblur="clearSVGHighlight()">
+                <div class="flex justify-between text-[10px] text-base-content/45 mt-1 px-1">
+                  <span>26 in</span>
+                  <span>38 in</span>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-4 border-t border-base-200">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-base-content/50 uppercase">Units:</span>
+                <div class="join">
+                  <button class="btn btn-xs btn-primary join-item">Inches (in)</button>
+                  <button class="btn btn-xs btn-outline join-item cursor-not-allowed" disabled>Metric (cm)</button>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="saveMeasurements()">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Save Sizing Profile
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Vector Guide -->
+          <div class="card bg-base-100 shadow-lg border border-base-200 w-full md:w-80 p-6 flex flex-col items-center justify-center min-h-[450px]">
+            <h3 class="text-center font-bold text-sm tracking-wider text-base-content/40 uppercase mb-4">Anatomical Guide</h3>
+            
+            <div class="w-full flex-1 max-w-[200px] relative flex items-center justify-center">
+              
+              <!-- Masculine SVG Body -->
+              <svg id="svg-body-masculine" class="w-full h-[380px] text-base-content/30" viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <line x1="50" y1="28" x2="50" y2="35" stroke="currentColor" stroke-width="2" />
+                <line id="svg-m-shoulder" x1="33" y1="35" x2="67" y2="35" stroke="currentColor" stroke-width="2" class="svg-guide-line" />
+                <path id="svg-m-chest" d="M33,35 L67,35 L65,70 L35,70 Z" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-guide-line" />
+                <line id="svg-m-waist" x1="36" y1="85" x2="64" y2="85" stroke="currentColor" stroke-width="2.5" class="svg-guide-line" />
+                <path id="svg-m-hips" d="M36,85 L64,85 L66,110 L34,110 Z" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-guide-line" />
+                
+                <path id="svg-m-sleeve-right" d="M67,35 L80,105" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-guide-line" />
+                <path d="M33,35 L20,105" fill="none" stroke="currentColor" stroke-width="1.5" />
+
+                <path id="svg-m-inseam" d="M50,110 L50,195" fill="none" stroke="currentColor" stroke-width="2.5" class="svg-guide-line" />
+                <path d="M34,110 L28,205" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <path d="M66,110 L72,205" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+
+              <!-- Feminine SVG Body -->
+              <svg id="svg-body-feminine" class="w-full h-[380px] text-base-content/30 hidden" viewBox="0 0 100 220" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="18" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <line x1="50" y1="27" x2="50" y2="34" stroke="currentColor" stroke-width="1.5" />
+                <line id="svg-f-shoulder" x1="36" y1="34" x2="64" y2="34" stroke="currentColor" stroke-width="2" class="svg-guide-line" />
+                <path id="svg-f-chest" d="M36,34 C42,48 58,48 64,34 L62,65 C55,72 45,72 38,65 Z" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-guide-line" />
+                <line id="svg-f-waist" x1="39" y1="80" x2="61" y2="80" stroke="currentColor" stroke-width="2.5" class="svg-guide-line" />
+                <path id="svg-f-hips" d="M39,80 C32,95 32,108 35,112 L65,112 C68,108 68,95 61,80 Z" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-guide-line" />
+                
+                <path id="svg-f-sleeve-right" d="M64,34 L75,102" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-guide-line" />
+                <path d="M36,34 L25,102" fill="none" stroke="currentColor" stroke-width="1.5" />
+
+                <path id="svg-f-inseam" d="M50,112 L50,192" fill="none" stroke="currentColor" stroke-width="2.5" class="svg-guide-line" />
+                <path d="M35,112 L30,200" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <path d="M65,112 L70,200" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+
+            </div>
+            <div id="svg-helper-tooltip" class="mt-4 text-center text-xs font-semibold px-4 py-2 bg-base-200/50 rounded-lg text-base-content/70">
+              Hover/Select a slider to see measuring details.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: TAILORS -->
+      <section id="tab-tailors" class="tab-panel hidden space-y-6">
+        <div class="card bg-base-100 shadow border border-base-200 p-4 lg:p-6 flex flex-col md:flex-row gap-4 justify-between items-center">
+          <div class="w-full md:max-w-md">
+            <h2 class="text-xl font-display font-bold mb-1">Select an Artisan Tailor</h2>
+            <p class="text-xs text-base-content/60">Find and connect with certified ateliers near your location.</p>
+          </div>
+          <div class="join w-full md:w-auto">
+            <input id="tailor-search-input" type="text" placeholder="Enter City (e.g. New York, London, Tokyo)..." class="input input-bordered join-item flex-1 md:w-72" onkeypress="handleTailorSearchKeyPress(event)">
+            <button class="btn btn-primary join-item" onclick="filterTailors()">Search</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="flex justify-between items-center text-sm font-semibold">
+              <span>Matching Tailors (<span id="tailor-count">3</span> found)</span>
+              <div class="dropdown dropdown-end">
+                <div tabindex="0" role="button" class="btn btn-ghost btn-xs text-primary">Sort: Rating &darr;</div>
+                <ul tabindex="0" class="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-40 z-30 border border-base-200">
+                  <li><a onclick="sortTailors('rating')">Highest Rating</a></li>
+                  <li><a onclick="sortTailors('price-low')">Price: Low to High</a></li>
+                  <li><a onclick="sortTailors('price-high')">Price: High to Low</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Tailors Grid -->
+            <div id="tailors-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Mini Map and Active Tailor details -->
+          <div class="space-y-4">
+            <div class="card bg-base-100 shadow border border-base-200 overflow-hidden">
+              <div class="card-title p-4 border-b border-base-200 flex justify-between items-center bg-base-200/20">
+                <span class="text-sm font-bold tracking-wider uppercase text-base-content/60">Atelier Map Locator</span>
+                <span class="badge badge-success text-[10px] uppercase font-bold tracking-wider">Live Radar</span>
+              </div>
+              <div class="h-64 bg-slate-800 relative flex items-center justify-center border-b border-base-200">
+                <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#4f46e5_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div id="map-radar" class="absolute w-24 h-24 rounded-full bg-primary/10 border border-primary/20 animate-ping"></div>
+                <div id="map-pins-container" class="absolute inset-0"></div>
+                <div class="absolute bottom-3 left-3 bg-base-100/90 backdrop-blur px-2.5 py-1 rounded text-[10px] font-bold border border-base-200 text-base-content shadow">
+                  📍 Focused: <span id="map-focused-city">New York, NY</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Selected Tailor Card Summary -->
+            <div id="selected-tailor-summary-card" class="card bg-gradient-to-br from-primary/15 to-secondary/15 border border-primary/30 shadow-lg p-5 space-y-4">
+              <div class="flex gap-3">
+                <div class="avatar">
+                  <div class="w-12 h-12 rounded-xl ring-2 ring-primary ring-offset-base-100 ring-offset-2">
+                    <img id="sum-tailor-avatar" src="" alt="Tailor Avatar">
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h4 id="sum-tailor-name" class="font-display font-bold text-base leading-tight">Madame Celeste Ateliers</h4>
+                    <svg class="w-4 h-4 text-warning" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                  </div>
+                  <p id="sum-tailor-spec" class="text-xs text-base-content/70 mt-0.5">Ethnic & Custom Gowns</p>
+                  <p id="sum-tailor-city" class="text-[10px] text-base-content/50 font-medium">Manhattan, New York</p>
+                </div>
+              </div>
+              <div class="divider my-0.5"></div>
+              <div class="flex justify-between items-center text-xs">
+                <div>
+                  <p class="text-base-content/50">Lead Time</p>
+                  <p id="sum-tailor-time" class="font-bold text-primary">7 - 10 Days</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-base-content/50">Base Price</p>
+                  <p id="sum-tailor-price" class="font-bold text-success">$120.00+</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 mt-2">
+                <button class="btn btn-sm btn-outline btn-primary" onclick="switchTab('chat')">Chat & Discuss</button>
+                <button class="btn btn-sm btn-primary" onclick="switchTab('fabrics')">Select Fabrics &rarr;</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FABRICS -->
+      <section id="tab-fabrics" class="tab-panel hidden space-y-6">
+        <div class="card bg-base-100 shadow border border-base-200 p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div>
+            <h2 class="text-2xl font-display font-bold">Fabric Showroom</h2>
+            <p class="text-xs text-base-content/60 mt-0.5">Explore premium textures, weaves, and prices. Select your raw material.</p>
+          </div>
+          <div class="tabs tabs-boxed">
+            <a id="tab-fab-all" class="tab tab-active" onclick="filterFabrics('all')">All Fabrics</a>
+            <a id="tab-fab-summer" class="tab" onclick="filterFabrics('summer')">Summer Weaves</a>
+            <a id="tab-fab-winter" class="tab" onclick="filterFabrics('winter')">Winter Blends</a>
+            <a id="tab-fab-premium" class="tab" onclick="filterFabrics('premium')">Luxury Line</a>
+          </div>
+        </div>
+
+        <div id="fabrics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Fabrics dynamically generated -->
+        </div>
+
+        <!-- Fabric Detail Modal -->
+        <dialog id="fabric-detail-modal" class="modal modal-bottom sm:modal-middle">
+          <div class="modal-box border border-base-200">
+            <h3 id="modal-fabric-name" class="font-display font-extrabold text-2xl text-primary">Egyptian Giza Cotton</h3>
+            <p id="modal-fabric-tag" class="badge badge-secondary my-2">Premium Weave</p>
+            <div class="h-44 bg-base-200 rounded-xl my-4 overflow-hidden border border-base-100 flex items-center justify-center relative">
+              <div id="modal-fabric-preview-pattern" class="absolute inset-0"></div>
+              <span class="relative z-10 text-xs font-bold bg-base-100/90 text-base-content px-3 py-1.5 rounded-full border border-base-200">Fabric Texture Close-up</span>
+            </div>
+            <div class="space-y-3 text-sm">
+              <p id="modal-fabric-desc" class="text-base-content/85"></p>
+              <div class="grid grid-cols-2 gap-4 pt-2">
+                <div class="bg-base-200/50 p-2.5 rounded-lg border border-base-200">
+                  <span class="text-[10px] text-base-content/60 font-semibold block uppercase">Weight</span>
+                  <span id="modal-fabric-weight" class="font-bold"></span>
+                </div>
+                <div class="bg-base-200/50 p-2.5 rounded-lg border border-base-200">
+                  <span class="text-[10px] text-base-content/60 font-semibold block uppercase">Best Suited For</span>
+                  <span id="modal-fabric-suitability" class="font-bold"></span>
+                </div>
+                <div class="bg-base-200/50 p-2.5 rounded-lg border border-base-200">
+                  <span class="text-[10px] text-base-content/60 font-semibold block uppercase">Price per Yard</span>
+                  <span id="modal-fabric-price" class="font-bold text-success"></span>
+                </div>
+                <div class="bg-base-200/50 p-2.5 rounded-lg border border-base-200">
+                  <span class="text-[10px] text-base-content/60 font-semibold block uppercase">Origin</span>
+                  <span class="font-bold">International Sourced</span>
+                </div>
+              </div>
+            </div>
+            <div class="modal-action">
+              <button class="btn btn-ghost" onclick="closeFabricModal()">Close</button>
+              <button class="btn btn-primary" onclick="confirmFabricSelection()">Select & Apply Fabric</button>
+            </div>
+          </div>
+        </dialog>
+      </section>
+
+      <!-- TAB 5: DESIGN & COLOR LOUNGE -->
+      <section id="tab-colors" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="card bg-base-100 shadow-lg border border-base-200 p-6 space-y-6 lg:col-span-2">
+            <div>
+              <h2 class="text-2xl font-display font-bold">Color Lounge & Customizer</h2>
+              <p class="text-xs text-base-content/60">Choose from curated palettes or customize thread shade hue.</p>
+            </div>
+
+            <!-- Palettes -->
+            <div>
+              <h3 class="font-semibold text-sm mb-3">Curated Color Palettes</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+                <button class="btn btn-outline btn-sm h-auto py-2.5 flex flex-col items-start text-left justify-start border-base-300 hover:border-primary" onclick="applyPalette('indigo-theme', '#4F46E5', '#312E81', '#1E1B4B')">
+                  <span class="font-bold text-xs">Royal Velvet</span>
+                  <div class="flex gap-1 mt-1.5">
+                    <span class="w-4 h-4 rounded-full bg-[#4F46E5]"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#312E81]"></span>
+                  </div>
+                </button>
+                <button class="btn btn-outline btn-sm h-auto py-2.5 flex flex-col items-start text-left justify-start border-base-300 hover:border-primary" onclick="applyPalette('terracotta-theme', '#C2410C', '#7C2D12', '#431407')">
+                  <span class="font-bold text-xs">Autumn Clay</span>
+                  <div class="flex gap-1 mt-1.5">
+                    <span class="w-4 h-4 rounded-full bg-[#C2410C]"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#7C2D12]"></span>
+                  </div>
+                </button>
+                <button class="btn btn-outline btn-sm h-auto py-2.5 flex flex-col items-start text-left justify-start border-base-300 hover:border-primary" onclick="applyPalette('emerald-theme', '#059669', '#064E3B', '#022C22')">
+                  <span class="font-bold text-xs">Emerald Forest</span>
+                  <div class="flex gap-1 mt-1.5">
+                    <span class="w-4 h-4 rounded-full bg-[#059669]"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#064E3B]"></span>
+                  </div>
+                </button>
+                <button class="btn btn-outline btn-sm h-auto py-2.5 flex flex-col items-start text-left justify-start border-base-300 hover:border-primary" onclick="applyPalette('charcoal-theme', '#4B5563', '#1F2937', '#111827')">
+                  <span class="font-bold text-xs">Classic Tuxedo</span>
+                  <div class="flex gap-1 mt-1.5">
+                    <span class="w-4 h-4 rounded-full bg-[#4B5563]"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#1F2937]"></span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Hue Selector -->
+            <div class="divider">Or Design Custom Thread Color</div>
+            <div class="space-y-4">
+              <div class="form-control">
+                <div class="flex justify-between text-sm font-semibold mb-1">
+                  <label class="label-text">Fabric Hue (Custom Color)</label>
+                  <span id="hue-val-display" class="text-primary font-bold">Hue: 240&deg;</span>
+                </div>
+                <input id="color-hue-slider" type="range" min="0" max="360" value="240" class="range range-xs cursor-pointer" oninput="updateCustomColor(this.value)">
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-4 border-t border-base-200">
+              <button class="btn btn-ghost" onclick="switchTab('fabrics')">&larr; Back to Fabrics</button>
+              <button class="btn btn-primary" onclick="confirmColorSelection()">Lock Styling & Choose Date &rarr;</button>
+            </div>
+          </div>
+
+          <!-- Garment SVG Previewer -->
+          <div class="card bg-base-100 shadow-lg border border-base-200 p-6 flex flex-col items-center justify-center min-h-[450px]">
+            <div class="flex justify-between items-center w-full border-b border-base-200 pb-3 mb-4">
+              <h3 class="font-display font-bold text-sm tracking-wider uppercase text-base-content/60">Garment Previewer</h3>
+              <div class="join">
+                <button id="btn-preview-suit" class="btn btn-xs btn-active join-item" onclick="toggleGarmentPreview('suit')">Suit Jacket</button>
+                <button id="btn-preview-dress" class="btn btn-xs join-item" onclick="toggleGarmentPreview('dress')">Evening Dress</button>
+              </div>
+            </div>
+
+            <div class="w-full flex-1 max-w-[240px] flex items-center justify-center bg-base-200/50 rounded-2xl border border-base-200 py-8 relative">
+              <!-- Suit SVG -->
+              <svg id="canvas-svg-suit" class="w-full h-72 text-primary drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] transition-all duration-300" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                <path id="suit-body" d="M15,10 C20,10 80,10 85,10 C90,40 85,90 85,90 L70,110 L30,110 L15,90 Z" fill="#4F46E5" />
+                <path id="suit-lapel-left" d="M38,10 L50,60 L32,32 Z" fill="#312E81" />
+                <path id="suit-lapel-right" d="M62,10 L50,60 L68,32 Z" fill="#312E81" />
+                <path d="M42,10 L50,30 L58,10 Z" fill="#FFFFFF" />
+                <path id="suit-tie" d="M49,18 L51,18 L53,42 L50,47 L47,42 Z" fill="#CD7F32" />
+                <path id="suit-sleeve-left" d="M15,10 L5,85 L18,85 Z" fill="#1E1B4B" />
+                <path id="suit-sleeve-right" d="M85,10 L95,85 L82,85 Z" fill="#1E1B4B" />
+              </svg>
+
+              <!-- Dress SVG -->
+              <svg id="canvas-svg-dress" class="w-full h-72 text-primary drop-shadow-[0_10px_20px_rgba(0,0,0,0.3)] hidden transition-all duration-300" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                <path id="dress-bodice" d="M28,15 C33,15 67,15 72,15 C75,32 70,55 68,60 L32,60 C30,55 25,32 28,15 Z" fill="#4F46E5" />
+                <path id="dress-skirt" d="M32,60 L68,60 L85,115 L15,115 Z" fill="#312E81" />
+                <path id="dress-sash" d="M30,57 L70,57 L68,64 L32,64 Z" fill="#CD7F32" />
+              </svg>
+            </div>
+            
+            <div class="w-full mt-4 bg-base-200/30 border border-base-200 rounded-xl p-3 text-xs space-y-1.5">
+              <div class="flex justify-between"><span class="text-base-content/50">Primary Fabric Color:</span> <span id="color-preview-primary" class="font-bold">#4F46E5</span></div>
+              <div class="flex justify-between"><span class="text-base-content/50">Secondary Shade:</span> <span id="color-preview-secondary" class="font-bold">#312E81</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: CHAT -->
+      <section id="tab-chat" class="tab-panel hidden space-y-6">
+        <div class="card bg-base-100 shadow-xl border border-base-200 h-[calc(100vh-170px)] min-h-[500px] overflow-hidden flex flex-col">
+          <div class="p-4 border-b border-base-200 flex justify-between items-center bg-base-200/20">
+            <div class="flex items-center gap-3">
+              <div class="avatar online">
+                <div class="w-10 h-10 rounded-xl ring-1 ring-primary">
+                  <img id="chat-tailor-avatar" src="" alt="Tailor Avatar">
+                </div>
+              </div>
+              <div>
+                <h4 id="chat-tailor-name" class="font-display font-bold text-sm"></h4>
+                <div class="flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 rounded-full bg-success inline-block animate-pulse"></span>
+                  <span class="text-[10px] text-base-content/60 font-semibold uppercase">Consulting Tailor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="chat-messages-container" class="flex-1 overflow-y-auto p-4 lg:p-6 space-y-4">
+            <!-- Messages dynamic -->
+          </div>
+
+          <!-- Suggested quick messages -->
+          <div class="px-4 py-2 border-t border-base-200/80 bg-base-200/10 flex flex-wrap gap-2 items-center">
+            <span class="text-[10px] font-bold text-base-content/50 uppercase">Suggested:</span>
+            <button class="btn btn-xs btn-outline" onclick="sendQuickReply('Can we expedite the delivery date?')">Can we expedite?</button>
+            <button class="btn btn-xs btn-outline" onclick="sendQuickReply('I would like to update my waist measurement to 33.5 inches.')">Update Waist to 33.5&quot;</button>
+          </div>
+
+          <div class="p-4 border-t border-base-200/80 bg-base-100 flex gap-2.5">
+            <label class="btn btn-ghost btn-circle border border-base-300 text-base-content/65 cursor-pointer relative">
+              <input type="file" class="hidden" onchange="simulateSketchUpload(this)">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 0A3 3 0 1011.25 15c.962 0 1.83-.568 2.217-1.414M18.364 5.636a9 9 0 01-12.728 0m12.728 0L5.636 18.364m12.728 0a9 9 0 01-12.728 0m0 0L18.364 5.636"></path></svg>
+            </label>
+            <input id="chat-text-input" type="text" placeholder="Type message..." class="input input-bordered flex-1 shadow-inner" onkeypress="handleChatKeyPress(event)">
+            <button class="btn btn-primary" onclick="sendChatMessage()">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: SCHEDULING & BOOKING -->
+      <section id="tab-scheduling" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="card bg-base-100 shadow border border-base-200 p-6 space-y-6 lg:col-span-2">
+            <div>
+              <h2 class="text-2xl font-display font-bold">Schedule & Book Atelier</h2>
+              <p class="text-xs text-base-content/60">Configure your target fitting, completion schedule, and shipping details.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="form-control">
+                <label class="label font-bold text-sm">Target Delivery Date</label>
+                <input id="delivery-date-picker" type="date" class="input input-bordered w-full" onchange="validateDeliveryDate(this.value)">
+                <div class="flex justify-between items-center mt-2 px-1 text-[11px] font-semibold text-base-content/60">
+                  <span>Standard Lead: min 7 days</span>
+                  <span id="date-validation-hint" class="text-success">Date is available</span>
+                </div>
+              </div>
+
+              <div class="form-control">
+                <label class="label font-bold text-sm">Shipping & Handling Tier</label>
+                <select id="shipping-tier-selector" class="select select-bordered w-full" onchange="updateShippingTier(this.value)">
+                  <option value="standard">Standard Secure Shipping (Included)</option>
+                  <option value="express">Express Courier / Fit Check (+$25.00)</option>
+                  <option value="atelier-pickup">Direct Atelier Hand-off (Included)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="divider pt-2">Simulated Order Progress Stepper</div>
+            <div class="bg-base-200/50 rounded-xl border border-base-200 p-5 overflow-x-auto">
+              <ul id="order-steps-stepper" class="steps steps-vertical md:steps-horizontal w-full text-xs font-semibold">
+                <li id="step-0" class="step step-primary">Design &amp; Color Chosen</li>
+                <li id="step-1" class="step step-primary">Fabric Sourced</li>
+                <li id="step-2" class="step">Pattern Drafting &amp; Cutting</li>
+                <li id="step-3" class="step">Fit Check &amp; Stitching</li>
+                <li id="step-4" class="step">Dispatched / Ready</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Checkout Summary -->
+          <div class="card bg-base-100 shadow-xl border border-base-200 overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-base-200 bg-base-200/20">
+              <h3 class="font-display font-extrabold text-sm uppercase tracking-wider text-base-content/60">Checkout Summary</h3>
+            </div>
+            
+            <div class="p-6 flex-1 space-y-4 text-xs font-semibold">
+              <div class="flex justify-between items-center py-1 border-b border-base-200/50">
+                <span class="text-base-content/50">Artisan Tailor:</span>
+                <span id="sum-checkout-tailor" class="font-bold text-base-content"></span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-base-200/50">
+                <span class="text-base-content/50">Garment Style:</span>
+                <span id="sum-checkout-style" class="font-bold text-base-content">Custom Suit</span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-base-200/50">
+                <span class="text-base-content/50">Fabric Selection:</span>
+                <span id="sum-checkout-fabric" class="font-bold text-primary"></span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-base-200/50">
+                <span class="text-base-content/50">Primary Color:</span>
+                <span id="sum-checkout-color" class="font-bold"></span>
+              </div>
+              <div class="flex justify-between items-center py-1 border-b border-base-200/50">
+                <span class="text-base-content/50">Target Date:</span>
+                <span id="sum-checkout-date" class="font-bold text-secondary"></span>
+              </div>
+
+              <!-- Sizing summary -->
+              <div class="py-2.5 bg-base-200/30 rounded-xl p-3 border border-base-200 space-y-1 mt-2">
+                <span class="text-[10px] text-base-content/50 uppercase tracking-widest block font-bold mb-1">Tailoring Specs</span>
+                <div class="grid grid-cols-3 gap-1 text-[10px] text-center">
+                  <div class="bg-base-100 p-1 rounded"><p class="text-base-content/50">Shoulder</p><p id="sum-check-shoulder" class="font-bold">18.5&quot;</p></div>
+                  <div class="bg-base-100 p-1 rounded"><p class="text-base-content/50">Chest</p><p id="sum-check-chest" class="font-bold">40&quot;</p></div>
+                  <div class="bg-base-100 p-1 rounded"><p class="text-base-content/50">Waist</p><p id="sum-check-waist" class="font-bold">34&quot;</p></div>
+                  <div class="bg-base-100 p-1 rounded"><p class="text-base-content/50">Hips</p><p id="sum-check-hips" class="font-bold">39&quot;</p></div>
+                  <div class="bg-base-100 p-1 rounded"><p class="text-base-content/50">Sleeve</p><p id="sum-check-sleeve" class="font-bold">25&quot;</p></div>
+                  <div class="bg-base-100 p-1 rounded"><p class="text-base-content/50">Inseam</p><p id="sum-check-inseam" class="font-bold">32&quot;</p></div>
+                </div>
+              </div>
+
+              <!-- Costs -->
+              <div class="space-y-1.5 pt-3 border-t border-base-200">
+                <div class="flex justify-between"><span class="text-base-content/50">Base Stitching Fee:</span> <span id="sum-fee-stitching" class="text-base-content"></span></div>
+                <div class="flex justify-between"><span class="text-base-content/50">Fabric (3 yards):</span> <span id="sum-fee-fabric" class="text-base-content"></span></div>
+                <div class="flex justify-between"><span class="text-base-content/50">Delivery/Handling:</span> <span id="sum-fee-shipping" class="text-base-content"></span></div>
+                <div class="flex justify-between text-base font-bold text-success pt-2 border-t border-dashed border-base-200">
+                  <span>Grand Total:</span>
+                  <span id="sum-fee-total"></span>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block shadow-lg mt-3" onclick="placeCustomOrder()">
+                Place Bespoke Order &amp; Pay
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- DRAWER SIDEBAR NAVIGATION -->
+    <div class="drawer-side z-40 border-r border-base-200">
+      <label for="drawer-nav" aria-label="close sidebar" class="drawer-overlay"></label>
+      <div class="menu p-4 w-72 min-h-screen bg-base-100 text-base-content flex flex-col gap-6">
+        
+        <div class="lg:hidden flex items-center gap-2 text-xl font-display font-extrabold text-primary py-2 px-1">
+          <div class="bg-primary/10 p-2 rounded-lg text-primary">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21m0 0l-.813-5.096M9 21h7.5M11.125 11.25H9.75v-.006c0-.528-.432-.958-.962-.958H8.384m-4.5 9.75h14.25c1.242 0 2.25-1.008 2.25-2.25v-8.25c0-1.242-1.008-2.25-2.25-2.25H3.75c-1.242 0-2.25 1.008-2.25 2.25v8.25c0 1.242 1.008 2.25 2.25 2.25z"></path></svg>
+          </div>
+          <span>Stitch<span class="text-secondary">Line</span></span>
+        </div>
+
+        <ul class="space-y-1.5 flex-1">
+          <li>
+            <a id="nav-dashboard" class="flex items-center gap-3.5 px-4 py-3 rounded-xl active font-semibold" onclick="switchTab('dashboard')">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg>
+              <span>Dashboard Overview</span>
+            </a>
+          </li>
+
+          <li>
+            <a id="nav-measurements" class="flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold" onclick="switchTab('measurements')">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"></path></svg>
+              <span>Bespoke Fit Studio</span>
+            </a>
+          </li>
+
+          <li>
+            <a id="nav-tailors" class="flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold" onclick="switchTab('tailors')">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"></path></svg>
+              <span>Discover Tailors</span>
+            </a>
+          </li>
+
+          <li>
+            <a id="nav-fabrics" class="flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold" onclick="switchTab('fabrics')">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 003 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581a1.125 1.125 0 001.591 0l7.22-7.22a1.125 1.125 0 000-1.591l-9.581-9.581A2.25 2.25 0 009.568 3z"></path></svg>
+              <span>Fabric Showroom</span>
+            </a>
+          </li>
+
+          <li>
+            <a id="nav-colors" class="flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold" onclick="switchTab('colors')">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-3.078 0L3.75 17.625h16.5L17.548 16.12a3 3 0 00-3.077 0l-4.94 2.47a3 3 0 01-3.078 0l-4.94-2.47zM9.53 16.122l4.94-2.47a3 3 0 013.077 0l4.94 2.47m-12.957 0l4.94 2.47a3 3 0 003.078 0l4.94-2.47m-12.957 0v-4.875a3 3 0 013.078-3h4.94a3 3 0 013.077 3v4.875"></path></svg>
+              <span>Color &amp; Garment Lounge</span>
+            </a>
+          </li>
+
+          <li>
+            <a id="nav-chat" class="flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold justify-between" onclick="switchTab('chat')">
+              <span class="flex items-center gap-3.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379L12 21v-3.11c2.203-.23 4.1-.73 5.75-1.425a3.75 3.75 0 002.5-3.465V6a3.75 3.75 0 00-3.75-3.75H6A3.75 3.75 0 002.25 6v7.76z"></path></svg>
+                <span>Artisan Chat</span>
+              </span>
+              <span id="chat-badge" class="badge badge-error badge-xs w-2 h-2 rounded-full animate-ping hidden"></span>
+            </a>
+          </li>
+
+          <li>
+            <a id="nav-scheduling" class="flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold" onclick="switchTab('scheduling')">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"></path></svg>
+              <span>Booking &amp; Status</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="bg-base-200/50 p-4 rounded-2xl border border-base-200 mt-auto text-xs space-y-2">
+          <p class="font-bold text-base-content/80">Premium Guarantee</p>
+          <p class="text-base-content/60 leading-relaxed">Every StitchLine order includes a <strong>Free In-Person Fitting</strong> and 30-day adjustments.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- EMBEDDED JAVASCRIPT STATE LOGIC -->
+  <script>
+    // 1. MOCK DATABASE LOGS
+    const TAILORS_DB = [
+      {
+        id: "celeste",
+        name: "Madame Celeste Ateliers",
+        avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80",
+        rating: 4.9,
+        reviews: 124,
+        specialties: ["Bridal Gowns", "Silk Apparel", "Evening Wear"],
+        priceTier: "$$$",
+        basePrice: 120.00,
+        distance: "1.2 miles",
+        city: "New York",
+        coords: { x: 55, y: 42 }
+      },
+      {
+        id: "kingsman",
+        name: "Kingsman Bespoke Tailors",
+        avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80",
+        rating: 4.8,
+        reviews: 89,
+        specialties: ["Bespoke Suits", "Tuxedos", "Blazers"],
+        priceTier: "$$$$",
+        basePrice: 180.00,
+        distance: "2.4 miles",
+        city: "London",
+        coords: { x: 72, y: 28 }
+      },
+      {
+        id: "koto",
+        name: "Koto Artisanal Studio",
+        avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80",
+        rating: 4.7,
+        reviews: 56,
+        specialties: ["Kimono Silks", "Linen Shirts", "Casual Fit"],
+        priceTier: "$$",
+        basePrice: 85.00,
+        distance: "0.8 miles",
+        city: "Tokyo",
+        coords: { x: 38, y: 68 }
+      },
+      {
+        id: "milano",
+        name: "Sartoria Milano",
+        avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=120&q=80",
+        rating: 5.0,
+        reviews: 210,
+        specialties: ["Double Breasted", "Luxury Overcoats", "Suits"],
+        priceTier: "$$$$",
+        basePrice: 200.00,
+        distance: "3.1 miles",
+        city: "Milan",
+        coords: { x: 48, y: 52 }
+      },
+      {
+        id: "bay_area",
+        name: "Bay Area Custom Co.",
+        avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80",
+        rating: 4.6,
+        reviews: 42,
+        specialties: ["Eco Cotton Shirts", "Sustainable Linens", "Casuals"],
+        priceTier: "$$",
+        basePrice: 75.00,
+        distance: "1.5 miles",
+        city: "San Francisco",
+        coords: { x: 22, y: 48 }
+      }
+    ];
+
+    const FABRICS_DB = [
+      {
+        id: "royal_tweed",
+        name: "Royal Harris Tweed",
+        category: "winter",
+        weight: "340 gsm (Heavyweight)",
+        suitability: "Coats, Jackets, Blazers",
+        pricePerYard: 45.00,
+        color: "#2D3748",
+        description: "Authentic, rugged wool hand-woven in the Outer Hebrides.",
+        pattern: "repeating-linear",
+        premium: true
+      },
+      {
+        id: "giza_cotton",
+        name: "Egyptian Giza Cotton",
+        category: "summer",
+        weight: "120 gsm (Lightweight)",
+        suitability: "Formal Shirts, Linings",
+        pricePerYard: 25.00,
+        color: "#F1F5F9",
+        description: "Long-staple cotton delivering an ultra-soft handle and breathability.",
+        pattern: "solid",
+        premium: false
+      },
+      {
+        id: "mulberry_silk",
+        name: "Mulberry Silk Brocade",
+        category: "premium",
+        weight: "85 gsm (Featherweight)",
+        suitability: "Evening Gowns, Sashes, Linings",
+        pricePerYard: 65.00,
+        color: "#D97706",
+        description: "Pure mulberry silk with a brilliant reflective finish.",
+        pattern: "damask",
+        premium: true
+      },
+      {
+        id: "irish_linen",
+        name: "Irish Premium Linen",
+        category: "summer",
+        weight: "180 gsm (Medium-Light)",
+        suitability: "Linen Suits, Casual Shirts, Trousers",
+        pricePerYard: 30.00,
+        color: "#E2E8F0",
+        description: "Flax fiber fabric offering a crisp texture that softens beautifully.",
+        pattern: "linen-weave",
+        premium: false
+      },
+      {
+        id: "royal_velvet",
+        name: "Imperial Silk Velvet",
+        category: "premium",
+        weight: "280 gsm (Medium-Heavy)",
+        suitability: "Dinner Jackets, Evening Dresses",
+        pricePerYard: 55.00,
+        color: "#4C1D95",
+        description: "Plush silk velvet with deep pile density and rich color absorbency.",
+        pattern: "solid",
+        premium: true
+      }
+    ];
+
+    const PROFILES_DB = {
+      "my-profile": {
+        name: "My Profile (Self)",
+        gender: "masculine",
+        avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+        shoulder: 18.5,
+        chest: 40.0,
+        waist: 34.0,
+        hips: 39.0,
+        sleeve: 25.0,
+        inseam: 32.0
+      },
+      "emma-profile": {
+        name: "Emma (Daughter)",
+        gender: "feminine",
+        avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80",
+        shoulder: 15.0,
+        chest: 34.5,
+        waist: 26.5,
+        hips: 37.0,
+        sleeve: 22.0,
+        inseam: 29.0
+      },
+      "alex-profile": {
+        name: "Alex (Husband)",
+        gender: "masculine",
+        avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80",
+        shoulder: 19.5,
+        chest: 44.0,
+        waist: 38.0,
+        hips: 43.0,
+        sleeve: 26.5,
+        inseam: 31.5
+      }
+    };
+
+    const CHATS_INITIAL = {
+      "celeste": [
+        { sender: "tailor", text: "Hello! Welcome to Celeste Ateliers. Have you saved your sizing profile?", time: "2:10 PM" },
+        { sender: "user", text: "Yes, I just uploaded my measurements to StitchLine.", time: "2:12 PM" },
+        { sender: "tailor", text: "Perfect. What target date do you have in mind for your first fitting?", time: "2:14 PM" }
+      ],
+      "kingsman": [
+        { sender: "tailor", text: "Greetings, sir. Kingsman Bespoke prides itself on Savile Row standards.", time: "Yesterday" }
+      ],
+      "koto": [
+        { sender: "tailor", text: "Welcome to Koto Studio. We work extensively with eco linens.", time: "3 days ago" }
+      ],
+      "milano": [
+        { sender: "tailor", text: "Ciao! Sartoria Milano at your service.", time: "Last week" }
+      ],
+      "bay_area": [
+        { sender: "tailor", text: "Hey there! We focus on modern, sustainable tailoring.", time: "2 weeks ago" }
+      ]
+    };
+
+    // STATE
+    let state = {
+      currentTab: "dashboard",
+      currentProfile: "my-profile",
+      currentModelGender: "masculine",
+      selectedTailorId: "celeste",
+      selectedFabricId: "royal_tweed",
+      primaryColor: "#4F46E5",
+      secondaryColor: "#312E81",
+      highlightColor: "#CD7F32",
+      garmentPreviewType: "suit",
+      deliveryDate: "",
+      shippingTier: "standard",
+      chats: JSON.parse(JSON.stringify(CHATS_INITIAL)),
+      currentFabricCategory: "all"
+    };
+
+    // INITIALIZE
+    document.addEventListener("DOMContentLoaded", () => {
+      const defaultDate = new Date();
+      defaultDate.setDate(defaultDate.getDate() + 9);
+      state.deliveryDate = defaultDate.toISOString().split('T')[0];
+      document.getElementById("delivery-date-picker").value = state.deliveryDate;
+      
+      renderTailors();
+      renderFabrics();
+      selectTailor(state.selectedTailorId);
+      loadProfileData(state.currentProfile);
+      updateGarmentSVGColors();
+      updateCheckoutSummary();
+      updateGuideProgress();
+      setupSVGInteractiveEvents();
+    });
+
+    // NAVIGATION
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.add("hidden");
+      });
+      const targetPanel = document.getElementById(`tab-${tabId}`);
+      if (targetPanel) {
+        targetPanel.classList.remove("hidden");
+      }
+
+      document.querySelectorAll(".drawer-side .menu a").forEach(link => {
+        link.classList.remove("active");
+      });
+      const targetLink = document.getElementById(`nav-${tabId}`);
+      if (targetLink) {
+        targetLink.classList.add("active");
+      }
+
+      state.currentTab = tabId;
+
+      if (tabId === "chat") {
+        renderChatMessages();
+        const dot = document.getElementById("chat-badge");
+        if (dot) dot.classList.add("hidden");
+      }
+
+      const drawerCheckbox = document.getElementById("drawer-nav");
+      if (drawerCheckbox) {
+        drawerCheckbox.checked = false;
+      }
+    }
+
+    // PROFILE & SIZING SENSORS
+    function changeProfile(profileId) {
+      state.currentProfile = profileId;
+      loadProfileData(profileId);
+      updateCheckoutSummary();
+      document.getElementById("current-profile-badge").innerText = PROFILES_DB[profileId].name;
+      const imgUrl = PROFILES_DB[profileId].avatar;
+      document.querySelector(".navbar .avatar img").src = imgUrl;
+    }
+
+    function loadProfileData(profileId) {
+      const profile = PROFILES_DB[profileId];
+      if (!profile) return;
+
+      state.currentModelGender = profile.gender;
+      toggleModelGender(profile.gender, false);
+
+      document.getElementById("input-shoulder").value = profile.shoulder;
+      document.getElementById("val-shoulder").innerText = profile.shoulder;
+      document.getElementById("input-chest").value = profile.chest;
+      document.getElementById("val-chest").innerText = profile.chest;
+      document.getElementById("input-waist").value = profile.waist;
+      document.getElementById("val-waist").innerText = profile.waist;
+      document.getElementById("input-hips").value = profile.hips;
+      document.getElementById("val-hips").innerText = profile.hips;
+      document.getElementById("input-sleeve").value = profile.sleeve;
+      document.getElementById("val-sleeve").innerText = profile.sleeve;
+      document.getElementById("input-inseam").value = profile.inseam;
+      document.getElementById("val-inseam").innerText = profile.inseam;
+
+      clearSVGHighlight();
+    }
+
+    function toggleModelGender(gender, updateDB = true) {
+      state.currentModelGender = gender;
+      const btnM = document.getElementById("btn-model-masculine");
+      const btnF = document.getElementById("btn-model-feminine");
+      const svgM = document.getElementById("svg-body-masculine");
+      const svgF = document.getElementById("svg-body-feminine");
+
+      if (gender === "masculine") {
+        btnM.classList.add("btn-active");
+        btnF.classList.remove("btn-active");
+        svgM.classList.remove("hidden");
+        svgF.classList.add("hidden");
+        document.getElementById("label-chest").innerText = "Chest Circumference";
+      } else {
+        btnM.classList.remove("btn-active");
+        btnF.classList.add("btn-active");
+        svgM.classList.add("hidden");
+        svgF.classList.remove("hidden");
+        document.getElementById("label-chest").innerText = "Bust Circumference";
+      }
+
+      if (updateDB) {
+        PROFILES_DB[state.currentProfile].gender = gender;
+      }
+    }
+
+    function updateMeasurement(key, val) {
+      document.getElementById(`val-${key}`).innerText = val;
+      PROFILES_DB[state.currentProfile][key] = parseFloat(val);
+      updateCheckoutSummary();
+    }
+
+    function highlightSVGSection(sectionKey) {
+      clearSVGHighlight();
+      const prefix = state.currentModelGender === "masculine" ? "svg-m-" : "svg-f-";
+      const pathElement = document.getElementById(prefix + sectionKey);
+      if (pathElement) {
+        pathElement.classList.add("active");
+      }
+
+      const tooltips = {
+        shoulder: "Shoulder Width: Measured straight across back from bone tip to bone tip.",
+        chest: "Chest/Bust: Measured horizontally around the fullest part of torso.",
+        waist: "Waistline: Measured around the narrowest natural crease near bellybutton.",
+        hips: "Hip Span: Measured horizontally around the widest projection of seats.",
+        sleeve: "Sleeve Length: Measured from outer shoulder joint down to wrists.",
+        inseam: "Inseam Length: Measured from inner crotch seam straight down to ankles."
+      };
+      document.getElementById("svg-helper-tooltip").innerHTML = `⚡ <strong>${tooltips[sectionKey] || ''}</strong>`;
+    }
+
+    function clearSVGHighlight() {
+      document.querySelectorAll(".svg-guide-line").forEach(path => {
+        path.classList.remove("active");
+      });
+      document.getElementById("svg-helper-tooltip").innerText = "Hover/Select a slider to see measuring details.";
+    }
+
+    function setupSVGInteractiveEvents() {
+      const sections = ["shoulder", "chest", "waist", "hips", "sleeve", "inseam"];
+      const genders = ["m-", "f-"];
+      
+      genders.forEach(g => {
+        sections.forEach(sec => {
+          const el = document.getElementById(`svg-${g}${sec}`);
+          if (el) {
+            el.addEventListener("mouseenter", () => {
+              highlightSVGSection(sec);
+              const slider = document.getElementById(`input-${sec}`);
+              if (slider) slider.classList.add("ring-2", "ring-primary");
+            });
+            el.addEventListener("mouseleave", () => {
+              clearSVGHighlight();
+              const slider = document.getElementById(`input-${sec}`);
+              if (slider) slider.classList.remove("ring-2", "ring-primary");
+            });
+            el.addEventListener("click", () => {
+              const slider = document.getElementById(`input-${sec}`);
+              if (slider) slider.focus();
+            });
+          }
+        });
+      });
+    }
+
+    function saveMeasurements() {
+      updateGuideProgress();
+      const toast = document.createElement("div");
+      toast.className = "toast toast-end toast-bottom z-50";
+      toast.innerHTML = `
+        <div class="alert alert-success border border-success/30 shadow-lg text-xs font-bold py-3.5">
+          <span>Saved sizes for ${PROFILES_DB[state.currentProfile].name}!</span>
+        </div>
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // 6. TAILORS FINDER
+    function renderTailors(searchQuery = "") {
+      const grid = document.getElementById("tailors-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const filtered = TAILORS_DB.filter(t => {
+        if (!searchQuery) return true;
+        return t.city.toLowerCase().includes(searchQuery.toLowerCase()) || 
+               t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+               t.specialties.some(s => s.toLowerCase().includes(searchQuery.toLowerCase()));
+      });
+
+      document.getElementById("tailor-count").innerText = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-8 text-center text-sm font-semibold text-base-content/50">
+            No tailors found near that location. Try searching "London", "New York", or "Tokyo".
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(tailor => {
+        const isSelected = state.selectedTailorId === tailor.id;
+        const card = document.createElement("div");
+        card.className = `card bg-base-100 border transition-all duration-300 ${isSelected ? 'border-primary shadow-md ring-1 ring-primary/40' : 'border-base-200 hover:border-primary/50'}`;
+        
+        let specBadges = tailor.specialties.map(s => `<span class="badge badge-outline badge-xs text-[10px] py-1 font-semibold">${s}</span>`).join(" ");
+
+        card.innerHTML = `
+          <div class="card-body p-4 flex flex-col justify-between h-full gap-3">
+            <div class="flex gap-3">
+              <div class="avatar">
+                <div class="w-11 h-11 rounded-lg"><img src="${tailor.avatar}" alt="${tailor.name}"></div>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-display font-bold text-sm leading-snug flex items-center gap-1">
+                  <span>${tailor.name}</span>
+                  ${isSelected ? '<span class="badge badge-primary badge-xs py-1.5 px-2 text-[9px] uppercase font-extrabold tracking-wider">Active</span>' : ''}
+                </h3>
+                <div class="flex items-center gap-1 mt-0.5">
+                  <span class="text-xs font-bold">★ ${tailor.rating}</span>
+                  <span class="text-[10px] text-base-content/50">(${tailor.reviews} orders)</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1">${specBadges}</div>
+            <div class="divider my-0"></div>
+            <div class="flex justify-between items-center text-xs">
+              <div>
+                <p class="text-base-content/50 text-[10px]">Location</p>
+                <p class="font-bold text-base-content">${tailor.city} (${tailor.distance})</p>
+              </div>
+              <div class="text-right">
+                <p class="text-base-content/50 text-[10px]">Stitching starting at</p>
+                <p class="font-extrabold text-success">$${tailor.basePrice.toFixed(2)}</p>
+              </div>
+            </div>
+            <button class="btn btn-sm ${isSelected ? 'btn-secondary' : 'btn-outline btn-primary'} btn-block mt-1" onclick="selectTailor('${tailor.id}')">
+              ${isSelected ? 'Selected' : 'Select Tailor'}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      renderMapPins(filtered);
+    }
+
+    function handleTailorSearchKeyPress(e) {
+      if (e.key === "Enter") filterTailors();
+    }
+
+    function filterTailors() {
+      const query = document.getElementById("tailor-search-input").value;
+      renderTailors(query);
+    }
+
+    function sortTailors(criteria) {
+      if (criteria === 'rating') {
+        TAILORS_DB.sort((a, b) => b.rating - a.rating);
+      } else if (criteria === 'price-low') {
+        TAILORS_DB.sort((a, b) => a.basePrice - b.basePrice);
+      } else if (criteria === 'price-high') {
+        TAILORS_DB.sort((a, b) => b.basePrice - a.basePrice);
+      }
+      renderTailors(document.getElementById("tailor-search-input").value);
+    }
+
+    function selectTailor(tailorId) {
+      state.selectedTailorId = tailorId;
+      const tailor = TAILORS_DB.find(t => t.id === tailorId);
+      if (!tailor) return;
+
+      document.getElementById("sum-tailor-avatar").src = tailor.avatar;
+      document.getElementById("sum-tailor-name").innerText = tailor.name;
+      document.getElementById("sum-tailor-spec").innerText = tailor.specialties.join(", ");
+      document.getElementById("sum-tailor-city").innerText = `${tailor.city} (${tailor.distance} away)`;
+      document.getElementById("sum-tailor-price").innerText = `$${tailor.basePrice.toFixed(2)}+`;
+      
+      document.getElementById("dashboard-shop-partner").innerText = tailor.name;
+      document.getElementById("map-focused-city").innerText = `${tailor.city}, NY`;
+      document.getElementById("chat-tailor-avatar").src = tailor.avatar;
+      document.getElementById("chat-tailor-name").innerText = tailor.name;
+
+      updateCheckoutSummary();
+      updateGuideProgress();
+      
+      const query = document.getElementById("tailor-search-input") ? document.getElementById("tailor-search-input").value : "";
+      renderTailors(query);
+    }
+
+    function renderMapPins(tailorList) {
+      const container = document.getElementById("map-pins-container");
+      if (!container) return;
+      container.innerHTML = "";
+
+      tailorList.forEach(tailor => {
+        const isActive = state.selectedTailorId === tailor.id;
+        const pin = document.createElement("div");
+        pin.style.left = `${tailor.coords.x}%`;
+        pin.style.top = `${tailor.coords.y}%`;
+        pin.className = "absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform duration-300 z-10 hover:scale-125";
+        pin.innerHTML = `
+          <div class="relative group">
+            <svg class="w-6 h-6 ${isActive ? 'text-primary' : 'text-slate-400'} drop-shadow-md" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+            </svg>
+            <div class="absolute bottom-full left-1/2 -translate-x-1/2 bg-base-100 text-[9px] font-bold py-1 px-1.5 rounded shadow border border-base-200 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap z-50 mb-1">
+              ${tailor.name}
+            </div>
+          </div>
+        `;
+        pin.onclick = () => selectTailor(tailor.id);
+        container.appendChild(pin);
+      });
+    }
+
+    // 7. FABRIC showroom
+    function renderFabrics() {
+      const grid = document.getElementById("fabrics-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      const filtered = FABRICS_DB.filter(f => {
+        if (state.currentFabricCategory === "all") return true;
+        if (state.currentFabricCategory === "premium") return f.premium;
+        return f.category === state.currentFabricCategory;
+      });
+
+      filtered.forEach(fabric => {
+        const isSelected = state.selectedFabricId === fabric.id;
+        const card = document.createElement("div");
+        card.className = `card bg-base-100 border fabric-pattern-card overflow-hidden ${isSelected ? 'border-primary ring-1 ring-primary/30 shadow-md' : 'border-base-200'}`;
+        
+        let patternStyle = "";
+        if (fabric.pattern === "repeating-linear") {
+          patternStyle = `background: repeating-linear-gradient(45deg, ${fabric.color}, ${fabric.color} 4px, #1a202c 4px, #1a202c 8px);`;
+        } else if (fabric.pattern === "damask") {
+          patternStyle = `background: radial-gradient(circle, ${fabric.color} 20%, transparent 20%), radial-gradient(circle, #312e81 20%, transparent 20%); background-size: 8px 8px; background-color: ${fabric.color};`;
+        } else if (fabric.pattern === "linen-weave") {
+          patternStyle = `background: linear-gradient(90deg, rgba(255,255,255,0.07) 50%, transparent 50%), linear-gradient(rgba(255,255,255,0.07) 50%, transparent 50%); background-size:4px 4px; background-color: ${fabric.color};`;
+        } else {
+          patternStyle = `background-color: ${fabric.color};`;
+        }
+
+        card.innerHTML = `
+          <div class="h-32 w-full border-b border-base-200 relative" style="${patternStyle}">
+            ${fabric.premium ? '<span class="absolute top-2 right-2 badge badge-secondary font-bold text-[9px] uppercase tracking-wide">Luxury</span>' : ''}
+          </div>
+          <div class="card-body p-4 flex flex-col justify-between h-56">
+            <div>
+              <div class="flex justify-between items-start gap-1">
+                <h3 class="font-display font-bold text-sm leading-snug">${fabric.name}</h3>
+                <span class="text-xs font-bold text-success">$${fabric.pricePerYard.toFixed(2)}/yd</span>
+              </div>
+              <p class="text-[11px] text-base-content/65 mt-1.5 line-clamp-3 font-medium">${fabric.description}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+              <button class="btn btn-xs btn-outline border-base-300" onclick="openFabricModal('${fabric.id}')">Details</button>
+              <button class="btn btn-xs ${isSelected ? 'btn-secondary' : 'btn-primary'}" onclick="selectFabric('${fabric.id}')">
+                ${isSelected ? 'Selected' : 'Select'}
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterFabrics(category) {
+      state.currentFabricCategory = category;
+      ["all", "summer", "winter", "premium"].forEach(cat => {
+        const el = document.getElementById(`tab-fab-${cat}`);
+        if (el) {
+          if (cat === category) el.classList.add("tab-active");
+          else el.classList.remove("tab-active");
+        }
+      });
+      renderFabrics();
+    }
+
+    let pendingFabricId = "";
+    function openFabricModal(fabricId) {
+      pendingFabricId = fabricId;
+      const fabric = FABRICS_DB.find(f => f.id === fabricId);
+      if (!fabric) return;
+
+      document.getElementById("modal-fabric-name").innerText = fabric.name;
+      document.getElementById("modal-fabric-tag").innerText = fabric.premium ? "Luxury Line" : "Certified Weave";
+      document.getElementById("modal-fabric-desc").innerText = fabric.description;
+      document.getElementById("modal-fabric-weight").innerText = fabric.weight;
+      document.getElementById("modal-fabric-suitability").innerText = fabric.suitability;
+      document.getElementById("modal-fabric-price").innerText = `$${fabric.pricePerYard.toFixed(2)} / yard`;
+
+      let patternStyle = "";
+      if (fabric.pattern === "repeating-linear") {
+        patternStyle = `background: repeating-linear-gradient(45deg, ${fabric.color}, ${fabric.color} 8px, #1a202c 8px, #1a202c 16px);`;
+      } else if (fabric.pattern === "damask") {
+        patternStyle = `background: radial-gradient(circle, ${fabric.color} 30%, transparent 30%), radial-gradient(circle, #312e81 30%, transparent 30%); background-size: 16px 16px; background-color: ${fabric.color};`;
+      } else if (fabric.pattern === "linen-weave") {
+        patternStyle = `background: linear-gradient(90deg, rgba(255,255,255,0.1) 50%, transparent 50%), linear-gradient(rgba(255,255,255,0.1) 50%, transparent 50%); background-size:8px 8px; background-color: ${fabric.color};`;
+      } else {
+        patternStyle = `background-color: ${fabric.color};`;
+      }
+      document.getElementById("modal-fabric-preview-pattern").style = patternStyle;
+
+      document.getElementById("fabric-detail-modal").showModal();
+    }
+
+    function closeFabricModal() {
+      document.getElementById("fabric-detail-modal").close();
+    }
+
+    function confirmFabricSelection() {
+      if (pendingFabricId) selectFabric(pendingFabricId);
+      closeFabricModal();
+    }
+
+    function selectFabric(fabricId) {
+      state.selectedFabricId = fabricId;
+      const fabric = FABRICS_DB.find(f => f.id === fabricId);
+      if (!fabric) return;
+
+      document.getElementById("hero-fabric-name").innerText = `${fabric.name} - Custom Blend`;
+      state.primaryColor = fabric.color;
+      updateGarmentSVGColors();
+      updateCheckoutSummary();
+      updateGuideProgress();
+      renderFabrics();
+
+      const toast = document.createElement("div");
+      toast.className = "toast toast-end toast-bottom z-50";
+      toast.innerHTML = `
+        <div class="alert alert-success border border-success/30 shadow-lg text-xs font-bold py-3.5">
+          <span>Applied fabric: ${fabric.name}</span>
+        </div>
+      `;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2500);
+    }
+
+    // 8. CUSTOM PREVIEWS & COLOR PALETTES
+    function toggleGarmentPreview(style) {
+      state.garmentPreviewType = style;
+      const btnS = document.getElementById("btn-preview-suit");
+      const btnD = document.getElementById("btn-preview-dress");
+      const svgSuit = document.getElementById("canvas-svg-suit");
+      const svgDress = document.getElementById("canvas-svg-dress");
+
+      if (style === "suit") {
+        btnS.classList.add("btn-active");
+        btnD.classList.remove("btn-active");
+        svgSuit.classList.remove("hidden");
+        svgDress.classList.add("hidden");
+        document.getElementById("hero-preview-badge").innerText = "Tweed Blazer";
+        document.getElementById("sum-checkout-style").innerText = "Custom Suit";
+      } else {
+        btnS.classList.remove("btn-active");
+        btnD.classList.add("btn-active");
+        svgSuit.classList.add("hidden");
+        svgDress.classList.remove("hidden");
+        document.getElementById("hero-preview-badge").innerText = "Evening Dress";
+        document.getElementById("sum-checkout-style").innerText = "Custom Dress";
+      }
+
+      updateGarmentSVGColors();
+      updateCheckoutSummary();
+    }
+
+    function applyPalette(paletteId, primary, secondary, highlight) {
+      state.primaryColor = primary;
+      state.secondaryColor = secondary;
+      state.highlightColor = highlight;
+      updateGarmentSVGColors();
+      updateCheckoutSummary();
+    }
+
+    function updateCustomColor(hue) {
+      document.getElementById("hue-val-display").innerHTML = `Hue: ${hue}&deg;`;
+      state.primaryColor = `hsl(${hue}, 65%, 45%)`;
+      state.secondaryColor = `hsl(${(parseInt(hue) + 20) % 360}, 70%, 25%)`;
+      state.highlightColor = `hsl(${(parseInt(hue) + 120) % 360}, 85%, 55%)`;
+      updateGarmentSVGColors();
+      updateCheckoutSummary();
+    }
+
+    // Recolor SVG preview parts dynamically
+    function updateGarmentSVGColors() {
+      const suitBody = document.getElementById("suit-body");
+      const suitLapLeft = document.getElementById("suit-lapel-left");
+      const suitLapRight = document.getElementById("suit-lapel-right");
+      const suitTie = document.getElementById("suit-tie");
+      const suitSleeveL = document.getElementById("suit-sleeve-left");
+      const suitSleeveR = document.getElementById("suit-sleeve-right");
+
+      if (suitBody) suitBody.setAttribute("fill", state.primaryColor);
+      if (suitLapLeft) suitLapLeft.setAttribute("fill", state.secondaryColor);
+      if (suitLapRight) suitLapRight.setAttribute("fill", state.secondaryColor);
+      if (suitTie) suitTie.setAttribute("fill", state.highlightColor);
+      if (suitSleeveL) suitSleeveL.setAttribute("fill", state.secondaryColor);
+      if (suitSleeveR) suitSleeveR.setAttribute("fill", state.secondaryColor);
+
+      const dressBodice = document.getElementById("dress-bodice");
+      const dressSkirt = document.getElementById("dress-skirt");
+      const dressSash = document.getElementById("dress-sash");
+
+      if (dressBodice) dressBodice.setAttribute("fill", state.primaryColor);
+      if (dressSkirt) dressSkirt.setAttribute("fill", state.secondaryColor);
+      if (dressSash) dressSash.setAttribute("fill", state.highlightColor);
+
+      const heroSvg = document.getElementById("hero-svg-preview");
+      if (heroSvg) {
+        if (state.garmentPreviewType === "suit") {
+          heroSvg.innerHTML = `
+            <path d="M20,10 L80,10 L85,45 L70,85 L30,85 L15,45 Z" fill="${state.primaryColor}" class="svg-garment-main duration-500" />
+            <path d="M40,10 L50,45 L35,25 Z" fill="${state.secondaryColor}" />
+            <path d="M60,10 L50,45 L65,25 Z" fill="${state.secondaryColor}" />
+            <path d="M40,10 L50,5 L60,10 L50,15 Z" fill="${state.secondaryColor}" />
+            <circle cx="50" cy="55" r="2.5" fill="${state.highlightColor}" />
+          `;
+        } else {
+          heroSvg.innerHTML = `
+            <path d="M28,15 L72,15 C75,32 70,55 68,60 L32,60 Z" fill="${state.primaryColor}" class="svg-garment-main duration-500" />
+            <path d="M32,60 L68,60 L85,115 L15,115 Z" fill="${state.secondaryColor}" />
+            <path d="M30,57 L70,57 L68,64 L32,64 Z" fill="${state.highlightColor}" />
+          `;
+        }
+      }
+
+      document.getElementById("color-preview-primary").innerText = state.primaryColor;
+      document.getElementById("color-preview-secondary").innerText = state.secondaryColor;
+      
+      const colorDots = document.querySelectorAll("#tab-dashboard .card span.w-3.5");
+      if (colorDots.length >= 2) {
+        colorDots[0].style.backgroundColor = state.primaryColor;
+        colorDots[1].style.backgroundColor = state.secondaryColor;
+      }
+    }
+
+    function confirmColorSelection() {
+      updateGuideProgress();
+      switchTab("scheduling");
+    }
+
+    // 9. CHAT SYSTEM
+    function renderChatMessages() {
+      const container = document.getElementById("chat-messages-container");
+      if (!container) return;
+      container.innerHTML = "";
+
+      const messages = state.chats[state.selectedTailorId] || [];
+
+      if (messages.length === 0) {
+        container.innerHTML = `<div class="py-8 text-center text-xs font-semibold text-base-content/40">No messages yet.</div>`;
+        return;
+      }
+
+      messages.forEach(msg => {
+        const isUser = msg.sender === "user";
+        const bubble = document.createElement("div");
+        bubble.className = `chat ${isUser ? 'chat-end' : 'chat-start'}`;
+
+        let avatarSrc = isUser ? PROFILES_DB[state.currentProfile].avatar : TAILORS_DB.find(t => t.id === state.selectedTailorId).avatar;
+
+        bubble.innerHTML = `
+          <div class="chat-image avatar">
+            <div class="w-9 h-9 rounded-lg"><img src="${avatarSrc}"></div>
+          </div>
+          <div class="chat-header text-[10px] text-base-content/50 mb-1">
+            ${isUser ? 'You' : TAILORS_DB.find(t => t.id === state.selectedTailorId).name}
+            <time class="text-[9px] opacity-50 ml-1">${msg.time}</time>
+          </div>
+          <div class="chat-bubble ${isUser ? 'chat-bubble-primary' : 'chat-bubble-secondary'} text-xs font-medium">${msg.text}</div>
+        `;
+        container.appendChild(bubble);
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleChatKeyPress(e) {
+      if (e.key === "Enter") sendChatMessage();
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chat-text-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      state.chats[state.selectedTailorId].push({ sender: "user", text, time: timeStr });
+      input.value = "";
+      renderChatMessages();
+      simulateTailorResponse(text);
+    }
+
+    function sendQuickReply(text) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.chats[state.selectedTailorId].push({ sender: "user", text, time: timeStr });
+      renderChatMessages();
+      simulateTailorResponse(text);
+    }
+
+    function simulateTailorResponse(userMsg) {
+      const tailor = TAILORS_DB.find(t => t.id === state.selectedTailorId);
+      let replyText = `Thanks for the details! I have noted these specifications for cutting.`;
+
+      if (userMsg.toLowerCase().includes("date") || userMsg.toLowerCase().includes("expedite")) {
+        replyText = `We can expedite stitching to within 5-6 days. Please modify the date calendar selector so our ledger registers the change.`;
+      } else if (userMsg.toLowerCase().includes("waist") || userMsg.toLowerCase().includes("measure")) {
+        replyText = `Understood. I will pass these sizing adjustments directly to our draft sheets.`;
+      }
+
+      setTimeout(() => {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        state.chats[state.selectedTailorId].push({ sender: "tailor", text: replyText, time: timeStr });
+        renderChatMessages();
+
+        if (state.currentTab !== "chat") {
+          const dot = document.getElementById("chat-badge");
+          if (dot) dot.classList.remove("hidden");
+        }
+      }, 1200);
+    }
+
+    function simulateSketchUpload(input) {
+      if (input.files && input.files[0]) {
+        const fileName = input.files[0].name;
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        state.chats[state.selectedTailorId].push({ sender: "user", text: `📎 reference design: <strong>${fileName}</strong>`, time: timeStr });
+        renderChatMessages();
+
+        setTimeout(() => {
+          state.chats[state.selectedTailorId].push({
+            sender: "tailor",
+            text: `Received sketch <strong>${fileName}</strong>! Perfect reference for our patterns.`,
+            time: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          });
+          renderChatMessages();
+        }, 1500);
+      }
+    }
+
+    // 10. BOOKING SCHEDULE & CHECKOUT
+    function validateDeliveryDate(dateStr) {
+      state.deliveryDate = dateStr;
+      const selectedDate = new Date(dateStr);
+      const today = new Date();
+      const diffDays = Math.ceil((selectedDate.getTime() - today.getTime()) / (1000 * 3600 * 24));
+
+      const hintEl = document.getElementById("date-validation-hint");
+      const dashboardDate = document.getElementById("dashboard-delivery-date");
+      dashboardDate.innerText = selectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      if (diffDays < 7) {
+        hintEl.innerText = "⚠️ Urgent timeline: requires Atelier approval";
+        hintEl.className = "text-error";
+      } else if (diffDays < 10) {
+        hintEl.innerText = "⚡ Expedited delivery: express charges apply";
+        hintEl.className = "text-warning";
+      } else {
+        hintEl.innerText = "✅ Date is available";
+        hintEl.className = "text-success";
+      }
+      updateCheckoutSummary();
+    }
+
+    function updateShippingTier(tier) {
+      state.shippingTier = tier;
+      updateCheckoutSummary();
+    }
+
+    function updateCheckoutSummary() {
+      const tailor = TAILORS_DB.find(t => t.id === state.selectedTailorId);
+      const fabric = FABRICS_DB.find(f => f.id === state.selectedFabricId);
+      if (!tailor || !fabric) return;
+
+      document.getElementById("sum-checkout-tailor").innerText = tailor.name;
+      document.getElementById("sum-checkout-fabric").innerText = `${fabric.name} ($${fabric.pricePerYard.toFixed(2)}/yd)`;
+      document.getElementById("sum-checkout-color").innerText = state.primaryColor;
+      
+      const dateObj = new Date(state.deliveryDate);
+      document.getElementById("sum-checkout-date").innerText = isNaN(dateObj.getTime()) ? "Pick a date" : dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      const specs = PROFILES_DB[state.currentProfile];
+      document.getElementById("sum-check-shoulder").innerText = `${specs.shoulder}"`;
+      document.getElementById("sum-check-chest").innerText = `${specs.chest}"`;
+      document.getElementById("sum-check-waist").innerText = `${specs.waist}"`;
+      document.getElementById("sum-check-hips").innerText = `${specs.hips}"`;
+      document.getElementById("sum-check-sleeve").innerText = `${specs.sleeve}"`;
+      document.getElementById("sum-check-inseam").innerText = `${specs.inseam}"`;
+
+      const basePrice = tailor.basePrice;
+      const fabricPrice = fabric.pricePerYard * 3.0;
+      let shippingCost = state.shippingTier === "express" ? 25.00 : 0.00;
+
+      const today = new Date();
+      const delivery = new Date(state.deliveryDate);
+      const diffDays = Math.ceil((delivery.getTime() - today.getTime()) / (1000 * 3600 * 24));
+      
+      let dateUpcharge = 0.00;
+      if (diffDays < 7) {
+        dateUpcharge = 50.00;
+      } else if (diffDays < 10) {
+        dateUpcharge = 20.00;
+      }
+
+      const grandTotal = basePrice + fabricPrice + shippingCost + dateUpcharge;
+
+      document.getElementById("sum-fee-stitching").innerText = `$${basePrice.toFixed(2)}`;
+      document.getElementById("sum-fee-fabric").innerText = `$${fabricPrice.toFixed(2)}`;
+      
+      let shippingLabel = `$${shippingCost.toFixed(2)}`;
+      if (dateUpcharge > 0) {
+        shippingLabel += ` (+ $${dateUpcharge.toFixed(2)} Surcharge)`;
+      }
+      document.getElementById("sum-fee-shipping").innerText = shippingLabel;
+      document.getElementById("sum-fee-total").innerText = `$${grandTotal.toFixed(2)}`;
+    }
+
+    function placeCustomOrder() {
+      const steps = document.querySelectorAll("#order-steps-stepper li");
+      steps[0].className = "step step-primary";
+      steps[1].className = "step step-primary";
+      steps[2].className = "step step-primary font-bold";
+
+      const ribbon = document.getElementById("quick-order-status");
+      if (ribbon) {
+        ribbon.classList.remove("hidden");
+        ribbon.innerHTML = `
+          <span class="w-2 h-2 rounded-full bg-success inline-block animate-ping"></span>
+          <span>Order #STL-492: Placed & Pattern Cutting</span>
+        `;
+      }
+
+      updateGuideProgress(true);
+
+      const successModal = document.createElement("dialog");
+      successModal.className = "modal modal-open";
+      successModal.innerHTML = `
+        <div class="modal-box text-center border border-base-200">
+          <div class="w-16 h-16 bg-success/20 text-success rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"></path></svg>
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-success">Order Successfully Placed!</h3>
+          <p class="py-2.5 text-xs text-base-content/75">
+            Your custom garment order has been logged in escrow. <strong>${TAILORS_DB.find(t => t.id === state.selectedTailorId).name}</strong> has started sourcing fabrics.
+          </p>
+          <div class="modal-action justify-center">
+            <button class="btn btn-primary" onclick="this.closest('dialog').remove(); switchTab('dashboard');">Return to Dashboard</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(successModal);
+    }
+
+    function updateGuideProgress(orderPlaced = false) {
+      let steps = 0;
+      if (state.currentProfile) steps++;
+      if (PROFILES_DB[state.currentProfile].chest > 0) steps++;
+      if (state.selectedTailorId) steps++;
+      if (state.selectedFabricId) steps++;
+      if (state.primaryColor) steps++;
+      if (orderPlaced) steps = 6;
+
+      const bar = document.getElementById("guide-progress");
+      const percentText = document.getElementById("guide-percentage");
+      if (bar && percentText) {
+        bar.value = steps;
+        const pct = Math.round((steps / 6) * 100);
+        percentText.innerText = `${pct}% Complete`;
+      }
+    }
+  </script>
+</body>
+</html>
